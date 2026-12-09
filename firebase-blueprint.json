@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "BlogPost": {
+      "title": "Blog Post",
+      "description": "A blog post link with title",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the blog post" },
+        "url": { "type": "string", "description": "Full URL to the blog post" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["title", "url", "createdAt"]
+    },
+    "InstagramPost": {
+      "title": "Instagram Post",
+      "description": "An instagram post with image and link",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Caption or title" },
+        "url": { "type": "string", "description": "Link to the instagram post" },
+        "imageUrl": { "type": "string", "description": "Storage URL for the image" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["title", "url", "imageUrl", "createdAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "A public notice or announcement",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string", "description": "Text content of the notice" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["content", "createdAt"]
+    },
+    "GalleryItem": {
+      "title": "Gallery Item",
+      "description": "An image in the gallery",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string", "description": "Storage URL for the image" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["imageUrl", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "App Configuration",
+      "description": "Global settings like main image or app icon",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string", "description": "URL of the image" },
+        "type": { "type": "string", "enum": ["main_image", "app_icon"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["imageUrl", "type", "updatedAt"]
+    },
+    "Admin": {
+      "title": "Admin User",
+      "description": "User with administrative privileges",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "blog_posts/{postId}": { "schema": "BlogPost", "description": "Collection of blog posts" },
+    "instagram_posts/{postId}": { "schema": "InstagramPost", "description": "Collection of instagram posts" },
+    "notices/{noticeId}": { "schema": "Notice", "description": "Announcements" },
+    "gallery/{itemId}": { "schema": "GalleryItem", "description": "Gallery images" },
+    "config/{configId}": { "schema": "AppConfig", "description": "App settings" },
+    "admins/{adminId}": { "schema": "Admin", "description": "Authorized administrators" }
+  }
+}

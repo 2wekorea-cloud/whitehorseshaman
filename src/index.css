@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+@theme {
+  --font-sans: "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-gold: #D4AF37;
+  --color-brand-red: #C1272D;
+  --color-brand-orange: #F27D26;
+  --color-dark-gray: #1A1A1A;
+  --color-body-bg: #050505;
+  --color-card-bg: #111;
+}
+
+body {
+  @apply bg-body-bg text-[#F5F5F0] font-sans antialiased overflow-x-hidden;
+}
+
+.serif {
+  @apply font-serif;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #D4AF37 0%, #F9E076 50%, #D4AF37 100%);
+}
+
+.brand-red-gradient {
+  background: linear-gradient(135deg, #C1272D 0%, #A01E24 100%);
+}
+
+.glass-card {
+  @apply bg-card-bg border border-[#333] rounded-lg;
+}
+
+.bold-button {
+  @apply px-6 py-2 rounded-full font-bold transition-all shadow-[0_0_15px_rgba(193,39,45,0.4)] flex items-center gap-2;
+}

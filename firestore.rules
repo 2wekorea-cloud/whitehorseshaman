@@ -1,0 +1,103 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && 
+             request.auth.token.email == '2wekorea@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Validation Helpers
+    function isValidBlogPost(data) {
+      return data.keys().hasAll(['title', 'url', 'createdAt']) &&
+             data.keys().size() == 3 &&
+             data.title is string && data.title.size() <= 200 &&
+             data.url is string && data.url.size() <= 500 &&
+             data.createdAt == request.time;
+    }
+
+    function isValidInstagramPost(data) {
+      return data.keys().hasAll(['title', 'url', 'imageUrl', 'createdAt']) &&
+             data.title is string && 
+             data.url is string && 
+             data.imageUrl is string && 
+             data.createdAt == request.time;
+    }
+
+    function isValidNotice(data) {
+      return data.keys().hasAll(['content', 'createdAt']) &&
+             data.keys().size() == 2 &&
+             data.content is string && data.content.size() <= 5000 &&
+             data.createdAt == request.time;
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll(['imageUrl', 'createdAt']) &&
+             data.imageUrl is string && 
+             data.createdAt == request.time;
+    }
+
+    function isValidConfig(data) {
+      return data.keys().hasAll(['imageUrl', 'type', 'updatedAt']) &&
+             data.imageUrl is string && 
+             data.type in ['main_image', 'app_icon'] &&
+             data.updatedAt == request.time;
+    }
+
+    // IMPORTANT: Admin auth is now handled on the frontend via ID/PW.
+    // Permissions are more permissive for these collections to accommodate this.
+    
+    function isAdminCollection(collectionName) {
+      return collectionName in ['blog_posts', 'notices', 'gallery', 'config', 'instagram_posts'];
+    }
+
+    match /blog_posts/{postId} {
+      allow read: if true;
+      allow write: if isValidBlogPost(request.resource.data) || (request.method == 'delete');
+    }
+
+    match /instagram_posts/{postId} {
+      allow read: if true;
+      allow create, update: if isValidInstagramPost(request.resource.data);
+      allow delete: if true;
+    }
+
+    match /notices/{noticeId} {
+      allow read: if true;
+      allow create, update: if isValidNotice(request.resource.data);
+      allow delete: if true;
+    }
+
+    match /gallery/{itemId} {
+      allow read: if true;
+      allow create: if isValidGalleryItem(request.resource.data);
+      allow delete: if true;
+    }
+
+    match /config/{configId} {
+      allow read: if true;
+      allow create, update: if isValidConfig(request.resource.data);
+      allow delete: if true;
+    }
+
+    match /admins/{adminId} {
+      allow read: if isSignedIn() && request.auth.uid == adminId;
+      allow create: if isSignedIn() && request.auth.uid == adminId && 
+                    request.auth.token.email == '2wekorea@gmail.com' && 
+                    request.auth.token.email_verified == true;
+    }
+  }
+}

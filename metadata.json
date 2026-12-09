@@ -1,0 +1,8 @@
+{
+  "name": "서대문 천지신당 백마장군",
+  "description": "서대문 천지신당 백마장군 공식 어플리케이션 - 신점, 궁합, 사업운, 재물운 상담 및 최신 소식 제공",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
